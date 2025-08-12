@@ -1,0 +1,29 @@
+import random
+
+# Generate a secret number between 1 and 10
+secret_num = random.randint(1, 10)
+
+print("🎉 Welcome to the Guessing Challenge! 🎉")
+print("I’m thinking of a number between 1 and 10. Can you guess it?")
+
+# Start an infinite loop to keep the game running until the user wins
+while True:
+    try:
+        # Get the user's guess from input
+        user_guess = int(input("Your guess: "))
+
+        # Check if the guess is within the valid range (1-10)
+        if user_guess < 1 or user_guess > 10:
+            print("Oops! Please enter a number between 1 and 10.")
+            continue # Skip the rest of the loop and ask for input again
+
+        # Compare the guess to the secret number
+        if user_guess == secret_num:
+            print(f"✅ Correct! The secret number was {secret_num}. You win!")
+            break # Exit the loop because the game is over
+        else:
+            print("❌ Wrong guess. Try again!")
+
+    except ValueError:
+        # This runs if the user enters something that is not a number
+        print("Invalid input. Please enter a valid number.")
